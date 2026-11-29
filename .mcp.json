@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vesturium": {
+      "type": "http",
+      "url": "https://api.vesturium.cloud/sales/mcp"
+    }
+  }
+}
