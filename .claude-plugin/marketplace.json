@@ -1,0 +1,12 @@
+{
+  "name": "vesturium",
+  "description": "Vesturium für Claude",
+  "owner": { "name": "VESTURIUM LTD" },
+  "plugins": [
+    {
+      "name": "vesturium",
+      "source": "./",
+      "description": "Fertige Abläufe für Vesturium: Objekte aufnehmen, Tag planen, Gespräche nachbereiten, Leads importieren, Wochenbericht."
+    }
+  ]
+}
