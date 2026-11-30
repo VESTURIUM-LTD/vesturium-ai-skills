@@ -1,13 +1,16 @@
 {
   "name": "vesturium",
   "displayName": "Vesturium",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Fertige Abläufe für Vesturium, die Vertriebsplattform für Kapitalanlage-Immobilien: Objekte aufnehmen, Tag planen, Gespräche nachbereiten, Leads importieren und Wochenberichte erstellen – über den Vesturium-Connector.",
   "author": {
     "name": "VESTURIUM LTD",
     "url": "https://vesturium.com"
   },
   "license": "MIT",
-  "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://vesturium.com/cloud-privacy"
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://vesturium.com/cloud-privacy",
+  "documentationUrl": "https://vesturium.com/claude",
+  "supportUrl": "https://vesturium.com/contact",
+  "termsOfServiceUrl": "https://vesturium.com/terms"
 }
