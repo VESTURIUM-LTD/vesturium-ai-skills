@@ -1,34 +1,64 @@
-# Unterlagen und was sie füllen
+# Unterlagen: Vorrang, Kategorien, Checkliste
 
-Quelle: Werkzeug-Schemas des Connectors (`create_project`, `create_properties`, `update_properties`, `finalize_media_upload`) und `get_readiness`. Die Checkliste ist je Mandant eingestellt: welche Punkte es gibt, zeigt immer `get_readiness` (`item_type`, `item_reference`). Felder, Bilder und Dokumente hakt Vesturium nach Upload und Speichern selbst ab; setze Punkte nicht von Hand.
+Was eine Teilungserklärung oder ein Wirtschaftsplan ist, weißt du. Hier steht nur, was Vesturium daraus macht.
 
-## Unterlage zu Feldern
+## Welche Quelle gilt bei Widerspruch
 
-| Unterlage | Füllt diese Felder |
+- Welche Einheiten es gibt, ihre Fläche und ihr Miteigentumsanteil: Teilungserklärung, Aufteilungsplan und Wohnflächenberechnung vor Vertriebsmaterial.
+- Preise und Mieten: aktuelle Preisliste oder Tabelle vor dem Exposé.
+- Energiedaten: Energieausweis vor der Angabe im Exposé.
+- Laufende Kosten je Einheit: Wirtschaftsplan vor Hausgeldabrechnung.
+- Zeige in der Vorschau trotzdem beide Werte mit Quelle. Der Nutzer entscheidet.
+- Ein Sondernutzungsrecht an einem Stellplatz in der Teilungserklärung ordnet ihn noch keiner Einheit zu. Fest zuordnen nur, wenn Preisliste oder Kaufvertrag die Kombination nennen.
+
+## Kategorie beim Upload (Dokumente)
+
+Die Kategorie entscheidet, welchen Checklistenpunkt das Dokument erfüllt. Eine von dir gesetzte Kategorie gilt als bestätigt – wähle sorgfältig, frage bei Zweifel. Korrigieren geht mit `update_document`; dessen Feld `document_type` nennt die vollständige Liste gültiger Werte.
+
+| Unterlage | `category` |
 |---|---|
-| Exposé, Projektbeschreibung | `create_project`: `name`, `street`, `house_number`, `zip_code`, `city`, `state`; optional Baujahr, Etagen, Einheitenzahl (Feldnamen und erlaubte Werte aus `get_field_metadata`) |
-| Preisliste, Wohnungsliste | `create_properties`: `unit_number`, `property_type`, `size_sqm`, `rooms`, `gesamtinvestition`, `monthly_rent`; danach per `update_properties` `apartment_price` |
-| Grundriss | Bild mit Bildtyp `floor_plan` oder Dokument mit Dokumenttyp `floor_plan` |
-| Fotos | Bild mit passendem Bildtyp (siehe unten) |
-| Stellplatzliste | `create_parking_space`: `identifier`, `parking_type` |
+| Exposé / Datenblatt | `expose` / `factsheet` |
+| Teilungserklärung | `declaration_of_division` |
+| Aufteilungsplan (Plansatz des ganzen Gebäudes, auch reine Aufteilungstabelle) | `division_plans` |
+| Abgeschlossenheitsbescheinigung | `certificate_of_self_containment` |
+| Grundriss einer Wohnung oder Etage | `floor_plan` |
+| Bauantrags- und Werkpläne | `building_plans` |
+| Wohnflächenberechnung | `living_space_calculation` |
+| Energieausweis / Bestätigung des Energieberaters | `energy_certificate` / `energy_consultant_confirmation` |
+| Baubeschreibung (was gebaut oder saniert wird) | `building_description` |
+| Aufstellung bereits erfolgter Maßnahmen | `modernization_renovation_overview` |
+| Hausgeld- und Nebenkostenabrechnung | `statements` |
+| WEG-Wirtschaftsplan | `business_plans` |
+| Protokoll einer Versammlung / Beschluss-Sammlung | `hoa_minutes` / `resolution_collection` |
+| Mietvertrag | `rental_agreements` |
+| Grundbuchauszug / Flurkarte, Lageplan | `land_registry_extract` / `cadastral_map_site_plan` |
+| Dienstbarkeiten / Baulasten | `easements` / `building_encumbrances` |
+| Bodenrichtwert | `land_value` |
+| Denkmal / Altlasten / Milieuschutz | `heritage_protection_certificate` / `contaminated_sites_information` / `preservation_area_information` |
+| Gutachten zur Restnutzungsdauer | `remaining_useful_life_appraisal` |
+| Gebäudeversicherung | `insurance_certificate` |
+| Verwaltervertrag WEG / Sondereigentum | `management_contract_hoa` / `management_contract_sev` |
+| Kaufvertrag unterschrieben / Entwurf / Muster | `purchase_contract` / `purchase_contract_draft` / `purchase_contract_template` |
+| Muster-Werkvertrag | `works_contract_template` |
+| Passt nichts | nachfragen, dann `other_documents_property` oder intern `other_documents_internal` |
 
-Fehlt eine Pflichtangabe in den Unterlagen, frage nach.
+- `is_internal` markiert Unterlagen, die nicht in öffentlichen Exposés erscheinen.
+- Grundbuchauszug und Flurkarte gelten in Vesturium drei Monate ab Ausdruck, der Energieausweis bis zu seinem Ablaufdatum. Sprich ältere Unterlagen an.
+- Namen von Bauträger, WEG-Verwalter oder Generalunternehmer kann der Connector nicht zuordnen. Nenne sie dem Nutzer.
 
-## Unterlage zu Kategorie beim Hochladen (`category` in `finalize_media_upload`)
+## Kategorie beim Upload (Bilder)
 
-- Bilder (`kind` = `images`): `exterior`, `interior`, `floor_plan`, `bathroom`, `kitchen`, `bedroom`, `living_room`, `dining_area`, `entrance`, `hallway`, `balcony`, `garden`, `view`, `parking`, `basement`, `storage_room`, `roof`.
-- Dokumente (`kind` = `documents`), Auswahl: `expose`, `floor_plan`, `declaration_of_division`, `land_registry_extract`, `energy_certificate`, `living_space_calculation`, `building_description`, `building_plans`, `purchase_contract_draft`, `purchase_contract`, `purchase_contract_template`, `rental_agreements`, `other_documents_property`. Die vollständige Liste liefert der Connector bei ungültigem Wert.
-- Wähle die Kategorie nach dem Inhalt der Datei. Ist sie unklar, frage nach, statt zu raten. Ein neues Kaufvertragsmuster stuft das bisherige zu "Sonstige" herab: sage das vor dem Hochladen.
+`exterior` (Außenansicht), `interior` (Innenansicht), `floor_plan` (Grundriss) sowie Küche, Bad und weitere Bildtypen laut Werkzeug. Ein Grundriss, der im Exposé erscheinen soll, muss als **Bild** hochgeladen werden, nicht nur als Dokument.
 
-## Unterlage zu Checklistenpunkten
+## Checklistenpunkte
 
-`get_readiness` liefert je Punkt `item_type`:
+Die Checkliste ist je Unternehmen eingestellt: welche Punkte es gibt, zeigt `get_readiness` (`item_type`, `item_reference`). Vesturium hakt nach Upload und Speichern selbst ab; setze Punkte nicht von Hand.
 
-| `item_type` | Gemeint | Belegt durch |
-|---|---|---|
-| `project_document`, `property_document` | Dokument am Projekt bzw. an der Einheit | hochgeladenes Dokument; `item_reference` nennt die Art (bei Treffer mit einem Dokumenttyp oben: diese Kategorie verwenden) |
-| `project_image`, `property_image` | Bild am Projekt bzw. an der Einheit | hochgeladenes Bild; `item_reference` entspricht dem Bildtyp |
-| `project_field`, `property_field` | Feld am Projekt bzw. an der Einheit | Angabe aus den Unterlagen, die du angelegt oder per Update gesetzt hast |
-| `contact_document` | Unterlage am Bauträger-Geschäftspartner | nicht über diesen Ablauf, dem Nutzer nennen |
+| `item_type` | Erfüllt durch |
+|---|---|
+| `project_document`, `property_document` | Dokument mit passender Kategorie (`item_reference` nennt die Art) |
+| `project_image`, `property_image` | Bild; `item_reference` entspricht dem Bildtyp |
+| `project_field`, `property_field` | gefülltes Feld; wird es geleert, ist der Punkt wieder offen |
+| `contact_document` | Unterlage am Bauträger-Geschäftspartner – nicht über diesen Ablauf, dem Nutzer nennen |
 
-Punkte mit Status `requested`, `pending_approval` oder `rejected` bearbeitest du nicht von dir aus: nenne sie dem Nutzer. `blocks_publication` zeigt, welche Punkte das Online-Stellen sperren.
+Punkte mit Status `requested`, `pending_approval` oder `rejected` bearbeitest du nicht von dir aus. `blocks_publication` zeigt, welche Punkte das Veröffentlichen sperren.
