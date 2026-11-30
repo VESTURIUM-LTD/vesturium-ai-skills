@@ -30,6 +30,8 @@ Voraussetzung: ein Vesturium-Konto, für das Ihre Firma die Claude-Anbindung fre
 
 Das Plugin besteht nur aus Textdateien und speichert nichts. Inhalte aus dem Gespräch (zum Beispiel Kontaktdaten, Objektdaten, hochgeladene Unterlagen) gehen ausschließlich über den Vesturium-Connector (`api.vesturium.cloud`) in Ihr eigenes Vesturium-Konto; hochgeladene Dateien gehen über einen kurzlebigen Upload-Link direkt in den Vesturium-Dateispeicher. An andere Dienste sendet das Plugin nichts.
 
+Datenschutz: [Datenschutzrichtlinie Vesturium Cloud](https://vesturium.com/cloud-privacy)
+
 Fragen: info@vesturium.com
 
 ---
@@ -55,6 +57,8 @@ In Claude: **Customize → Plugins → Add → Add marketplace**, enter `VESTURI
 ## Data
 
 The plugin consists of text files only and stores nothing. Conversation content (such as contact data, property data and uploaded documents) is sent solely through the Vesturium connector (`api.vesturium.cloud`) into your own Vesturium account; uploaded files go via a short-lived upload link straight into Vesturium file storage. Nothing is sent to any other service.
+
+Privacy: [Vesturium Cloud privacy policy](https://vesturium.com/en/cloud-privacy)
 
 ## License
 
