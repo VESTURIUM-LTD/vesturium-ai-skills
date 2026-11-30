@@ -10,7 +10,7 @@ Nutze diese Liste nach der Anlage, um dem Nutzer zu sagen, was für ein gutes Ex
 4. Bilder und Dokumente am Projekt und an den Einheiten.
 5. Checkliste prüfen, erst dann Sichtbarkeit.
 
-Einheiten, die angelegt werden, solange sperrende Checklistenpunkte offen sind, entstehen als Entwurf (**Pre-Sale**) ohne Status **Frei**. Bei einem neuen Projekt ist das der Normalfall. Sind die Punkte erledigt, müssen Sichtbarkeit **und** Status der Einheiten umgestellt werden.
+Einheiten, die angelegt werden, solange sperrende Checklistenpunkte offen sind, entstehen als Entwurf (**Pre-Sale**) ohne Status **Frei**. Bei einem neuen Projekt ist das der Normalfall. Sind die Punkte erledigt, müssen Sichtbarkeit **und** Status der Einheiten umgestellt werden – auf Wunsch des Nutzers (Schritt 10).
 
 ## Mindestens nötig
 
@@ -23,7 +23,7 @@ Einheiten, die angelegt werden, solange sperrende Checklistenpunkte offen sind, 
 - Projekt: Energieinformationen (ab 2027 gehört das Ausstellungsdatum des Energieausweises ins Exposé), Gebäudedetails (Etagen, Einheiten, Aufzug, Baujahr), **Besonderheiten**. Bei Sanierung: **Sanierung Gemeinschaftseigentum** (je Zeile Bauteil, Maßnahme, Nutzen, Status) und Energiewerte nach Sanierung. Bei Bestand: Renovierungen der Gemeinschaft.
 - Einheit: Etage, Keller, Balkon, Abschreibungsart, geplante Modernisierungen, **Besonderheiten**, Hausgeld und Rücklage mit echten Werten, Miteigentumsanteil, Vermietungsstatus.
 - Texte für Interessenten gehören in **Besonderheiten** (`special_features`). Die **Beschreibung** sieht nur das Team.
-- Graue Werte in leeren Feldern der Oberfläche sind nur Beispiele. Ohne Eintrag rechnet das Exposé mit Betriebskosten 0 €, Rücklage 50 € und 20 % Grund und Boden.
+- Graue Werte in leeren Feldern der Oberfläche sind nur Beispiele. Ohne Eintrag rechnet das Exposé mit Betriebskosten 0 € und Rücklage 50 €, ohne Grundstückswert mit 20 % Grund und Boden.
 
 ## Bilder
 
