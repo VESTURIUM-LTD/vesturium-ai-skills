@@ -1,5 +1,7 @@
 # Vesturium für Claude
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/vesturium-ltd/vesturium-ai-skills)](https://m8ven.ai/mcp/vesturium-ltd/vesturium-ai-skills?s=readme)
+
 Fertige Abläufe für [Vesturium](https://vesturium.com), die Vertriebsplattform für Kapitalanlage-Immobilien. Das Plugin bringt den Vesturium-Connector mit und zeigt Claude, wie die tägliche Arbeit damit abläuft – Sie müssen nichts selbst vorformulieren.
 
 ## Was es kann
