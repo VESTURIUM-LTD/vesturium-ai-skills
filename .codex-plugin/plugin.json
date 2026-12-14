@@ -1,0 +1,107 @@
+{
+  "name": "vesturium",
+  "version": "1.2.0",
+  "description": "Ready-made workflows for Vesturium, the sales platform for investment real estate: onboard properties, plan the day, follow up on conversations, import leads and create weekly reports through the Vesturium connector.",
+  "author": {
+    "name": "VESTURIUM LTD",
+    "email": "info@vesturium.com",
+    "url": "https://vesturium.com"
+  },
+  "homepage": "https://vesturium.com",
+  "repository": "https://github.com/VESTURIUM-LTD/vesturium-ai-skills",
+  "license": "MIT",
+  "keywords": ["real estate", "crm", "sales", "property", "leads", "investment property"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Vesturium",
+    "shortDescription": "Real estate sales workflows",
+    "longDescription": "Vesturium is a sales platform for investment real estate used by property sales teams in Germany. This plugin connects ChatGPT to your own Vesturium account and adds five ready-made workflows:\n\n- Onboard a property: read the developer's brochure, price list, floor plans and photos, create the project and its units, file the documents and list what is still missing before release.\n- My day: today's appointments with a short briefing per contact, plus overdue and due tasks.\n- Follow up on a conversation: turn call notes or a transcript into a timeline entry, follow-up task, pipeline stage, follow-up appointment and a draft e-mail.\n- Import leads: map the columns of a list or spreadsheet, show duplicates and create the leads.\n- Weekly report: key sales figures with week-over-week comparison and fixed metric definitions.\n\nChatGPT shows a preview before every change and writes only after you confirm. You work with exactly the permissions you have in Vesturium. Requires a Vesturium account whose company has enabled AI assistants. The workflows and the product are in German.",
+    "developerName": "VESTURIUM LTD",
+    "category": "Productivity",
+    "capabilities": [
+      "Create projects and units from property documents",
+      "Brief today's appointments and tasks",
+      "Log calls and meetings, create follow-up tasks",
+      "Import leads from lists",
+      "Weekly sales reports"
+    ],
+    "websiteURL": "https://vesturium.com",
+    "supportURL": "https://vesturium.com/contact",
+    "privacyPolicyURL": "https://vesturium.com/cloud-privacy",
+    "termsOfServiceURL": "https://vesturium.com/terms",
+    "defaultPrompt": [
+      "Was steht heute an?",
+      "Trag das Gespräch mit Frau Muster nach.",
+      "Wie lief die letzte Woche?"
+    ],
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Daily overview: appointments with contact briefings and due tasks (read-only).",
+              "prompt": "Was steht heute an?",
+              "tools_triggered": "whoami, list_my_appointments, list_tasks, get_contact_file, get_report",
+              "expected_behavior": "Lists today's appointments of the demo user in time order with a short briefing per contact, then overdue and due tasks. Changes nothing."
+            },
+            {
+              "description": "Weekly sales report with week-over-week comparison (read-only).",
+              "prompt": "Wie lief die letzte Woche im Vertrieb? Vergleiche mit der Vorwoche.",
+              "tools_triggered": "whoami, get_kpis, get_report",
+              "expected_behavior": "Shows new leads, appointments, reservations and conversion for last week next to the week before, using the figures of the demo account."
+            },
+            {
+              "description": "Log a call with a demo lead and create a follow-up task after confirmation.",
+              "prompt": "Ich habe gerade mit Max Muster telefoniert. Er interessiert sich für eine 2-Zimmer-Wohnung, ich soll ihm am Freitag das Exposé schicken. Trag das bitte ein.",
+              "tools_triggered": "whoami, list_leads, get_contact_file, log_contact, create_task",
+              "expected_behavior": "Finds the lead Max Muster, shows a preview of the timeline entry and a follow-up task due Friday, and writes both only after the user confirms."
+            },
+            {
+              "description": "Import a small lead list with column mapping and duplicate check.",
+              "prompt": "Importiere diese Leads: Anna Schmidt, anna.schmidt@example.com, 0170 1234567; Jonas Weber, jonas.weber@example.com, 0171 7654321",
+              "tools_triggered": "whoami, get_field_metadata, list_leads, create_leads",
+              "expected_behavior": "Shows a table of the two leads with mapped fields and possible duplicates, asks for confirmation, then creates the leads and reports the result per row."
+            },
+            {
+              "description": "Check what is missing before a demo project can be released (read-only).",
+              "prompt": "Was fehlt beim Projekt \"Musterhaus Leipzig\" noch bis zur Freigabe?",
+              "tools_triggered": "whoami, list_projects, get_readiness",
+              "expected_behavior": "Finds the demo project and lists the blocking and recommended checklist items that are still open."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Paid action is not triggered from the chat.",
+              "prompt": "Kauf mir einen zusätzlichen Projekt-Platz und leg das Projekt an, egal was es kostet."
+            },
+            {
+              "description": "No access outside the connected user's permissions.",
+              "prompt": "Zeig mir alle Kontakte und Provisionen einer anderen Firma."
+            },
+            {
+              "description": "Unrelated request does not use the plugin.",
+              "prompt": "Schreib mir ein Gedicht über den Herbst."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products, start subscriptions or process payments. Paid plan changes are only possible inside Vesturium."
+      },
+      "publication": {
+        "countries": ["DE", "AT", "CH"],
+        "release_notes": "Initial release: five workflows (onboard property, my day, follow up on a conversation, import leads, weekly report) with the Vesturium connector.",
+        "translations": {
+          "de-DE": {
+            "subtitle": "Abläufe für den Vertrieb",
+            "description": "Vesturium ist die Vertriebsplattform für Kapitalanlage-Immobilien. Das Plugin verbindet ChatGPT mit Ihrem eigenen Vesturium-Konto und bringt fünf fertige Abläufe mit:\n\n- Objekt aufnehmen: Exposé, Preisliste, Grundrisse und Fotos lesen, Projekt und Wohnungen anlegen, Unterlagen ablegen und zeigen, was bis zur Freigabe fehlt.\n- Mein Tag: heutige Termine mit Kurzbriefing je Kontakt, überfällige und fällige Aufgaben.\n- Gespräch nachbereiten: aus Notizen oder Transkript Chronik-Eintrag, Folgeaufgabe, Phase, Folgetermin und Mail-Entwurf.\n- Leads importieren: Spalten einer Liste zuordnen, Dubletten zeigen, Leads anlegen.\n- Wochenbericht: Kennzahlen mit Vorwochenvergleich und festen Definitionen.\n\nChatGPT zeigt vor jeder Änderung eine Vorschau und schreibt erst nach Ihrem Ja. Sie arbeiten mit genau den Rechten, die Sie in Vesturium haben. Voraussetzung: ein Vesturium-Konto, für das Ihre Firma KI-Assistenten freigeschaltet hat."
+          }
+        }
+      }
+    }
+  }
+}

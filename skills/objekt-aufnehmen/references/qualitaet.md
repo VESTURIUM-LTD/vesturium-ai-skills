@@ -44,7 +44,7 @@ Einheiten, die angelegt werden, solange sperrende Checklistenpunkte offen sind, 
 
 - Sichtbarkeit gilt getrennt für Projekt und Einheit: **Online** (`1`, wird vermarktet), **Pre-Sale** (`0`, Vorvermarktung, nicht in Website-Widgets), **Offline** (`-1`, nur für Kollegen mit Bearbeitungsrecht). Ein Offline-Projekt versteckt alle seine Einheiten. Neue Projekte starten offline.
 - Wird eine freie Einheit sichtbar, bekommt der Vertrieb binnen einer Stunde die Nachricht "Neue Objekte verfügbar". Sage das vor dem Freischalten.
-- Ein aktives Projekt (nicht offline) belegt einen Projekt-Platz. Ohne freien Platz verlangt Vesturium eine kostenpflichtige Bestätigung – nie ohne ausdrückliches Ja.
+- Ein aktives Projekt (nicht offline) belegt einen Projekt-Platz. Ohne freien Platz bestätigt der Nutzer den Mehrpreis selbst in Vesturium; im Chat wird nichts Kostenpflichtiges ausgelöst.
 - Punkte mit Schloss in der Checkliste sperren Pre-Sale und Online für das Projekt sowie Online und Frei für die Einheit. "Nicht benötigt" gilt als erfüllt, aber diese Entscheidung trifft nur der Nutzer.
 - Den Status des Projekts (Verfügbar, Reserviert, Verkauft) ergibt sich aus den Einheiten. Reservierungsstatus einer Einheit setzt niemand von Hand.
 - Offline schalten geht nicht bei laufender Reservierung. Projekte oder Einheiten mit Reservierung lassen sich nicht löschen.
