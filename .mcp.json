@@ -2,7 +2,17 @@
   "mcpServers": {
     "vesturium": {
       "type": "http",
-      "url": "https://api.vesturium.cloud/sales/mcp"
+      "url": "https://api.vesturium.cloud/sales/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.vesturium.cloud/sales/mcp-auth/authorize",
+            "tokenUrl": "https://api.vesturium.cloud/sales/mcp-auth/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
     }
   }
 }
