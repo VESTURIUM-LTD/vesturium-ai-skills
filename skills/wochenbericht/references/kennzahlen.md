@@ -27,7 +27,7 @@ Diese Definitionen stammen aus den Werkzeug-Beschreibungen von `get_report`, `ge
 - **Meilensteine** (`reached_at`, `has_reservation`) zählen bis Fensterende.
 - **Reserviert**: Spalte `has_reservation` bei Kontakten. Bei Reservierungen: Status `reserviert`, `notartermin` oder `notarvorbereitung` und `reservation_fee_paid_date` gesetzt, ohne Zeitraum (Dashboard-Karte "Reservierungen", eine Kohorte).
 - **Neue Reservierungen**: Zeilen mit `reservation_fee_paid_date` im Zeitraum, unabhängig vom Status. `null` heißt Gebühr nicht bezahlt. Tabelle ohne `from`/`to` laden, denn das Fenster filtert `created_at`.
-- **Quote**: Kontakte mit `has_reservation` geteilt durch Kontakte derselben Eingangskohorte.
+- **Quote**: Kontakte mit `has_reservation` geteilt durch Kontakte derselben Eingangskohorte; nur gesamt, je Quelle oder Kampagne, nie je Berater.
 - **Kohorte**: nur Zeilen mit `has_lead_profile`. Direkt- und Bestandskunden verfälschen sonst die Quoten.
 
 ## Rechenregeln aus `howto`
@@ -39,6 +39,12 @@ Diese Definitionen stammen aus den Werkzeug-Beschreibungen von `get_report`, `ge
 - `gross_margin` und `contribution_margin` `null` = nicht sichtbar, nicht 0. `total_commission` und `own_commission` sind der dem Betrachter zurechenbare Anteil, 0 kann "nicht dir zurechenbar" heißen.
 - Reservierungen gelöschter und Demo-Kontakte fehlen, Summen können unter dem KPI-Dashboard liegen.
 - `view` (nur `contacts`) ist der erste Treffer in der Reihenfolge closed, parked, neglected, open, customers, sonst all.
+
+## Zahlen je Berater
+
+- Der Connector liefert je Berater nur Rohzahlen (zum Beispiel Leads, Anrufe, gehaltene Ersttermine, Reservierungen, überfällige Aufgaben), alphabetisch nach Name, für Berechtigte. Keine Quoten, Trends oder Rangplätze je Person.
+- Keine Rangliste: ordne nicht nach Leistung, vergib keine Plätze und bewerte niemanden. Summen für das Team sind erlaubt.
+- `get_kpis` kennt keine Rangliste.
 
 ## Sicht
 

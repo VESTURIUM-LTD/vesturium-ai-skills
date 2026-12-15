@@ -1,6 +1,6 @@
 {
   "name": "vesturium",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Ready-made workflows for Vesturium, the sales platform for investment real estate: onboard properties, plan the day, follow up on conversations, import leads and create weekly reports through the Vesturium connector.",
   "author": {
     "name": "VESTURIUM LTD",
@@ -10,13 +10,20 @@
   "homepage": "https://vesturium.com",
   "repository": "https://github.com/VESTURIUM-LTD/vesturium-ai-skills",
   "license": "MIT",
-  "keywords": ["real estate", "crm", "sales", "property", "leads", "investment property"],
+  "keywords": [
+    "real estate",
+    "crm",
+    "sales",
+    "property",
+    "leads",
+    "investment property"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Vesturium",
     "shortDescription": "Real estate sales workflows",
-    "longDescription": "Vesturium is a sales platform for investment real estate used by property sales teams in Germany. This plugin connects ChatGPT to your own Vesturium account and adds five ready-made workflows:\n\n- Onboard a property: read the developer's brochure, price list, floor plans and photos, create the project and its units, file the documents and list what is still missing before release.\n- My day: today's appointments with a short briefing per contact, plus overdue and due tasks.\n- Follow up on a conversation: turn call notes or a transcript into a timeline entry, follow-up task, pipeline stage, follow-up appointment and a draft e-mail.\n- Import leads: map the columns of a list or spreadsheet, show duplicates and create the leads.\n- Weekly report: key sales figures with week-over-week comparison and fixed metric definitions.\n\nChatGPT shows a preview before every change and writes only after you confirm. You work with exactly the permissions you have in Vesturium. Requires a Vesturium account whose company has enabled AI assistants. The workflows and the product are in German.",
+    "longDescription": "Vesturium is a sales platform for investment real estate used by property sales teams in Germany. This plugin connects ChatGPT to your own Vesturium account and adds five ready-made workflows:\n\n- Onboard a property: read the developer's brochure, price list, floor plans and photos, create the project and its units, file the documents and list what is still missing before release.\n- My day: today's appointments with a short briefing per contact, plus overdue and due tasks.\n- Follow up on a conversation: turn call notes or a transcript into a timeline entry, follow-up task, pipeline stage, follow-up appointment and a draft e-mail.\n- Import leads: map the columns of a list or spreadsheet, show duplicates and create the leads.\n- Weekly report: key sales figures with week-over-week comparison and fixed metric definitions.\n\nThe bundled workflows show a preview before writing. Appointments, cancellations, customer creation and lead conversion, new holdings, and drafting and publishing automations additionally require confirmation in the connector; other changes are executed by the connector directly.\n\nThe plugin itself only sends to the Vesturium connector. Vesturium then carries out what you initiate – for example invitation e-mails to contacts, online meetings (Zoom/Google Meet/Teams), the Notetaker, public expose links, shares and sales mandates with partner companies, the handover copy to property management, reading of uploaded documents by an external OCR service, and the e-mails/WhatsApp messages of your active automations.\n\nPaid licences and project slots are confirmed only inside Vesturium. Appointments with an online meeting can send the Notetaker depending on company settings; the preview shows this, and meeting minutes are billed.\n\nRecordings: The plugin does not record conversations. It reads transcripts your company has stored in Vesturium, and only if an admin has released the wording for AI assistants. Your company obtains and is responsible for the consent of the people involved. By default the Vesturium Notetaker joins as “records video and audio” and points out the recording in the meeting chat.\n\nFigures per advisor are visible only to authorised users – as raw counts without rates, ranking or scoring. You work with at most the permissions you have in Vesturium. Requires a Vesturium account whose company has enabled AI assistants. The workflows and the product are in German.",
     "developerName": "VESTURIUM LTD",
     "category": "Productivity",
     "capabilities": [
@@ -90,15 +97,19 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "The plugin does not sell products, start subscriptions or process payments. Paid plan changes are only possible inside Vesturium."
+        "commerce_description": "The plugin does not sell products, start subscriptions or process payments. Paid licences and project slots are confirmed only inside Vesturium. Appointments with an online meeting can send the Notetaker depending on company settings; the preview shows this, and meeting minutes are billed by Vesturium."
       },
       "publication": {
-        "countries": ["DE", "AT", "CH"],
-        "release_notes": "Initial release: five workflows (onboard property, my day, follow up on a conversation, import leads, weekly report) with the Vesturium connector.",
+        "countries": [
+          "DE",
+          "AT",
+          "CH"
+        ],
+        "release_notes": "Version 1.3.0: accurate disclosure of previews and confirmations, outgoing messages, recordings and team figures; no rankings of advisors. Five workflows with the Vesturium connector.",
         "translations": {
           "de-DE": {
             "subtitle": "Abläufe für den Vertrieb",
-            "description": "Vesturium ist die Vertriebsplattform für Kapitalanlage-Immobilien. Das Plugin verbindet ChatGPT mit Ihrem eigenen Vesturium-Konto und bringt fünf fertige Abläufe mit:\n\n- Objekt aufnehmen: Exposé, Preisliste, Grundrisse und Fotos lesen, Projekt und Wohnungen anlegen, Unterlagen ablegen und zeigen, was bis zur Freigabe fehlt.\n- Mein Tag: heutige Termine mit Kurzbriefing je Kontakt, überfällige und fällige Aufgaben.\n- Gespräch nachbereiten: aus Notizen oder Transkript Chronik-Eintrag, Folgeaufgabe, Phase, Folgetermin und Mail-Entwurf.\n- Leads importieren: Spalten einer Liste zuordnen, Dubletten zeigen, Leads anlegen.\n- Wochenbericht: Kennzahlen mit Vorwochenvergleich und festen Definitionen.\n\nChatGPT zeigt vor jeder Änderung eine Vorschau und schreibt erst nach Ihrem Ja. Sie arbeiten mit genau den Rechten, die Sie in Vesturium haben. Voraussetzung: ein Vesturium-Konto, für das Ihre Firma KI-Assistenten freigeschaltet hat."
+            "description": "Vesturium ist die Vertriebsplattform für Kapitalanlage-Immobilien. Das Plugin verbindet ChatGPT mit Ihrem eigenen Vesturium-Konto und bringt fünf fertige Abläufe mit:\n\n- Objekt aufnehmen: Exposé, Preisliste, Grundrisse und Fotos lesen, Projekt und Wohnungen anlegen, Unterlagen ablegen und zeigen, was bis zur Freigabe fehlt.\n- Mein Tag: heutige Termine mit Kurzbriefing je Kontakt, überfällige und fällige Aufgaben.\n- Gespräch nachbereiten: aus Notizen oder Transkript Chronik-Eintrag, Folgeaufgabe, Phase, Folgetermin und Mail-Entwurf.\n- Leads importieren: Spalten einer Liste zuordnen, Dubletten zeigen, Leads anlegen.\n- Wochenbericht: Kennzahlen mit Vorwochenvergleich und festen Definitionen.\n\nDie mitgelieferten Abläufe zeigen vor dem Schreiben eine Vorschau. Termine, Absagen, Kunden-Anlage und Umwandeln, neue Bestandsobjekte sowie Entwürfe und Veröffentlichen von Abläufen verlangen zusätzlich eine Bestätigung im Connector; andere Änderungen führt der Connector direkt aus.\n\nDas Plugin selbst sendet nur an den Vesturium-Connector. Vesturium führt dann aus, was Sie veranlassen – etwa Einladungs-Mails an Kontakte, Online-Meetings (Zoom/Google Meet/Teams), den Notetaker, öffentliche Exposé-Links, Freigaben und Vertriebsaufträge an Partnerfirmen, die Übergabe-Kopie an die Hausverwaltung, das Auslesen hochgeladener Dokumente durch einen externen OCR-Dienst und die Mails/WhatsApp Ihrer aktiven Abläufe.\n\nKostenpflichtige Lizenzen und Projekt-Plätze bestätigen Sie nur in Vesturium. Termine mit Online-Meeting können nach Firmeneinstellung den Notetaker schicken; das zeigt die Vorschau, Meeting-Minuten werden berechnet.\n\nAufzeichnungen: Das Plugin nimmt keine Gespräche auf. Es liest Mitschriften, die Ihre Firma in Vesturium gespeichert hat, nur wenn ein Admin den Wortlaut für KI-Assistenten freigegeben hat. Die Einwilligung der Gesprächspartner holt Ihre Firma ein und verantwortet sie. Der Vesturium-Notetaker tritt standardmäßig als „zeichnet Bild und Ton auf“ bei und weist im Meeting-Chat auf die Aufzeichnung hin.\n\nZahlen je Berater sehen nur Berechtigte – ohne Quoten, Rangfolge oder Bewertung. Sie arbeiten höchstens mit den Rechten, die Sie in Vesturium haben. Voraussetzung: ein Vesturium-Konto, für das Ihre Firma KI-Assistenten freigeschaltet hat."
           }
         }
       }
